@@ -1,1 +1,1 @@
-Welcome to the nakade-web wiki!
+Welcome to the Nakade Portal Wiki!
