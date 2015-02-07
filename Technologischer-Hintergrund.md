@@ -1,6 +1,7 @@
 ## Zend Framework 2
 Das Portal ist in php v5.4 mit dem **Zend Framework 2** geschrieben. Für die automatische Anpassung an die verschiedenen Bildschirmformate u.a. der mobilen Endgeräte dient **Twitter Bootstrap**. Diese kleine CSS Bibliothek wurde nativ mit dem ZF2 ausgeliefert und musste nur wenig angepasst werden. 
 Bei der Entwicklung wurde darauf geachtet, dass Widgets immer zum kleinsten Format 320x480 passen.
+Auf dem Server wird Linux Debian (Ubuntu LTS 12.04) eingesetzt.
 
 ## Datenbank
 Als Datenbank kommt **MySQL** zum Einsatz, da die Daten hauptsächlich in relationaler Beziehung zueinander stehen. Sollte der Social Network Aspekt im Laufe der Zeit an Bedeutung gewinnen, ist eine zusätzliche Graphdatenbank geplant.
@@ -20,3 +21,10 @@ Bislang wird das Portal in einem 2-Stage Zyklus entwickelt, aber die Grundlage f
 Das Deployment wird mit Hilfe des CI Servers **Jenkins** erledigt. Das BuildScript _build.xml_ wird mit dem Quellcode ausgeliefert. Der Coding Style wird mit der _ruleset.xml_ überprüft, die ebenso mit dem Quellcode ausgeliefert wird. Jenkins zieht aus dem Repository den Quellcode und prüft alles auf syntaktische Richtigkeit, sowie Code Qualität. Dazu werden _MessDetektor_ (MD) für die Komplexität, _CopyAndPaste Detektor_ (cpd) für Codeverdoppelung, _DeadCode Detektor_ (dcd) für ungenutzen Code, sowie _phpUnit_ für automatische Tests durchlaufen. Über den _Composer_ werden zusätzliche Bibliotheken gezogen und in das Vendor Verzeichnis kopiert. Welche Bibliotheken aus welchen Quellen gezogen werden steht in der _composer.json_, die auch mit dem Quellcode ausgeliefert wird. Auf diese Weise werden die externen Quellen immer aktuell gehalten.
 Schließlich wird der Quellcode gepackt und ins passende Verzeichnis des Webservers geschoben. Für die Aktivierung der aktuellen Version wird ein **symbolischer Link** gesetzt. 
 Dabei wird der Quellcode auch versioniert. Die **Version** wird teilweise hardcodiert über die build.xml realisiert. Dort werden _Major_ und _Minor_ manuell festgelegt. Die _Buildnummer_ der CI wird automatisch eingefügt. Über das Shell-Script **version_dump.sh** wird die Versionsnummer in der **project.properties** angepasst. Aus dieser Datei bezieht das Portal seine Versionnummer im Footer. Script und Datei liegen auch im Quellcode.
+
+## Composer
+Der Composer ermöglicht externen Code aktuell in das Projekt einzubinden. Die Module werden in das Vendorverzeichnis aufgenommen. In der _composer.json_ stehen Quellen und Version des zusätzlichen Codes.
+Die _composer.lock_ enthalt den aktuellen Code mit Verweisen auch auf den Cache. Diese beiden Dateien werden mit dem Quellcode ausgeliefert. Die ausfürhende composer.phar wird bei der CI aktuell gezogen. 
+
+## Oracle VM
+Entwickelt wird auf einer **VM** mit Ubuntu als OS. VM und Server sind dabei so ähnlich wird nur möglich zu halten. Für eine adequate Geschwindigkeit bei der Darstellung der lokalen Webseiten muss **DKMS** als Service auf der VM installiert werden. Anderenfalls ist die Geschwindigkeit des Lokalen Servers keine Freude.
