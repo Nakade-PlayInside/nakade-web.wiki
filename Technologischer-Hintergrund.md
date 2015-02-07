@@ -10,3 +10,5 @@ Ab der Version 0.4 kommen die Template Engine **Twig**, sowie das CSS Tool **SAS
 
 Für die Versionskontrolle wird **GIT** eingesetzt. Es gibt zwei öffentliche Repositories, bei **GitHub** unter der Organisation _Nakade-PlayInside_ und das Produktionsrepository bei **BitBucket**. Für ein Commit muss ein öffentlicher Schlüssel hinterlegt werden. Commitet wird nur auf dem Produktionsrepository, das GitHUb Repo ist die öffentliche MasterKopie. 
 Bislang wird das Portal in einem 2-Stage Zyklus entwickelt, aber die Grundlage für einen 3-stage Zyklus wurde von Beginn an gelegt. Daher wird der Server z.Zt. aus dem Branch _test_ gezogen. Auf jedem Repo ist zudem der Public Key des CI Servers hinterlegt. 
+
+Das Deployment wird mit Hilfe des CI Servers **Jenkins** erledigt. Das BuildScript _build.xml_ wird mit dem Quelcode ausgeliefert. 
