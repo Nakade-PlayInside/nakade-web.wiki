@@ -1,1 +1,2 @@
-sdd
+Das Portal ist in php v5.4 mit dem _Zend Framework 2_ geschrieben. Für die automatische Anpassung an die verschiedenen Bildschirmformate u.a. der mobilen Endgeräte dient _Twitter Bootstrap_. Diese kleine CSS Bibliothek wurde nativ mit dem ZF2 ausgeliefert und musste nur wenig angepasst werden. 
+  
