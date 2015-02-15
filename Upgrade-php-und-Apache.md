@@ -93,5 +93,7 @@ Aktivierte Module:
 
     `php -m`
 
+TODO: php-cli der Consolen-Befehle testen
+
 Und zu guter Letzt die Seite aufrufen...
 
