@@ -1,0 +1,28 @@
+Das Upgrade von php und Apache muss sorgfältig durchgeführt werden. Ein Bug beim Apache 2.4 führt sonst zu Komplikationen.
+
+## Vorbereitung
+Die Inhalte von mods-enabled und sites-enabled sichern:
+
+    `ls -la /etc/apache2/mods-enabled > ~/mods-enabled.txt`
+    `ls -la /etc/apache2/sites-enabled > ~/sites-enabled.txt`
+
+sowie die Dateien von sites-available sichern:
+
+    `mkdir ~/sites-available`
+    `sudo cp -r /etc/apache2/sites-available/* ~/sites-available`
+
+Bei Bedarf auch die die Logrotate Konfiguration für die Log-Dateien sichern. Wenn man bei der Installation aufpasst, kann dieser Schritt übergangen werden.
+
+## Entfernen von Apache 2.2
+Gucken, welche Pakete installiert sind:
+
+    `dpkg --get-selections | grep apache`
+
+Diese dann entfernen. Wichtig ist das apache2.2-common erst am Schluss entfernt wird:
+
+     `dpkg -P apache2`
+     `dpkg -P apache2-bin`
+     `dpkg -P apache2-data`
+     `dpkg -P apache2-utils`
+     `dpkg -P libapache2-mod-php5`
+     `dpkg -P apache2.2-common`
