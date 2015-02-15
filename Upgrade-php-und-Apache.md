@@ -21,21 +21,14 @@ Gucken, welche Pakete installiert sind:
 
 Diese dann entfernen. Wichtig ist das apache2.2-common erst am Schluss entfernt wird:
 
-      apt-get remove apache2
+      dpkg -P apache2
       apt-get remove apache2*
-      apt-get purge apache2 apache2-utils apache2.2-bin apache2-common
+      dpkg -P apache2-doc
+      dpkg -P libapache2-mod-php5
+      dpkg -P apache2.2-common
       apt-get autoremove
 
-und ggf zusätzlich:
- 
-     `dpkg -P apache2`
-     `dpkg -P apache2-bin`
-     `dpkg -P apache2-data`
-     `dpkg -P apache2-utils`
-     `dpkg -P libapache2-mod-php5`
-     `dpkg -P apache2.2-common`
-
-zuletzt ggf noch das Verzeichnis /etc/apache2 löschen
+zuletzt noch das Verzeichnis /etc/apache2 löschen
 
      `sudo rm -r /etc/apache2`
 
@@ -66,8 +59,8 @@ und die Konfiguration aktivieren:
 ## Sites-available zurückschreiben
 Die gesicherten Konfigurationsdateien zurückkopieren. Dabei gleich die Erweiterung **.conf** anhängen:
 
-    `sudo mv ~/sites-available/nakade /etc/apache/sites-available/nakade.conf `
-    `sudo mv ~/sites-available/nakade-common /etc/apache/sites-available/nakade-common.conf`
+    `sudo mv ~/sites-available/nakade /etc/apache2/sites-available/nakade.conf `
+    `sudo mv ~/sites-available/nakade-common /etc/apache2/sites-available/nakade-common.conf`
 
 **Nicht Vergessen!** Die Inkludier-Befehle in nakade.conf anpassen.
 
@@ -81,7 +74,7 @@ Die Log-Datei auf Fehler überprüfen:
     `tail -n10 /var/log/apache2/nakade-error.log` 
 
 ## php 5.5 Installation
-Bei der Installation die aktuelle xdebug.ini übernehmen.
+**ACHTUNG!** Bei der Installation die aktuelle xdebug.ini übernehmen.
 
     `sudo apt-get install php5`
     `sudo service apache2 restart`
