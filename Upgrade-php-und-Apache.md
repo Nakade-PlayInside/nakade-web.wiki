@@ -38,6 +38,8 @@ PPA registrieren und Apache2 installieren:
     `apt-get update`
     `apt-get install apache2`
 
+WICHTIG! Bei der Installation ggf. *.ini überschreiben, aber auf jeden Fall das Log Verzeichnis beibehalten (falls nicht, müssen die indiv. log-Dateien neu angelegt werden) 
+
 In /etc/apache2/conf-available die Datei servername.conf anlegen...
 
     `sudo nano /etc/apache2/conf-available/servername.conf`
@@ -49,4 +51,46 @@ und editieren:
 und die Konfiguration aktivieren:
 
     `a2enconf servername`
+
+## Mods reaktivieren
+Über die abgesicherte ~/mods-enabled.txt überprüfen, welche Mods noch aktiviert werden müssen. Dazu sind zwei Terminals sinnvoll.
+
+    `sudo a2enmod rewrite`
+    `sudo a2enmod ssl`
+    `sudo a2enmod cgi`
+
+## Sites-available zurückschreiben
+Die gesicherten Konfigurationsdateien zurückkopieren. Dabei gleich die Erweiterung **.conf** anhängen:
+
+    `sudo mv ~/sites-available/nakade /etc/apache/sites-available/nakade.conf `
+    `sudo mv ~/sites-available/nakade-common /etc/apache/sites-available/nakade-common.conf`
+
+**Nicht Vergessen!** Die Inkludier-Befehle in nakade.conf anpassen.
+
+## Sites aktivieren
+
+   `sudo a2ensite nakade.conf`
+   `sudo server apache2 reload`
+
+Die Log-Datei auf Fehler überprüfen:
+
+   `tail -n10 /var/log/apache2/nakade-error.log` 
+
+## php 5.5 Installation
+Bei der Installation die aktuelle xdebug.ini übernehmen.
+
+    `sudo apt-get install php5`
+    `sudo server apache2 restart`
+
+## Überprüfen
+Die neuen Versionen vom Apache und php überprüfen:
+ 
+    `php -v`
+    `apache2 -v`
+
+Aktivierte Module:
+
+    `php -m`
+
+Und zu guter Letzt die Seite aufrufen...
 
