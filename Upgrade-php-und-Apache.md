@@ -1,5 +1,5 @@
-Das Upgrade von php und Apache muss sorgfältig durchgeführt werden. Ein Bug beim Apache 2.4 führt sonst zu Komplikationen.
-ACHTUNG! Pfade, Sites und Log-Dateien können sich zwischen VM und Server etwas unterscheiden 
+Das Upgrade von php und Apache muss sorgfältig durchgeführt werden. Ein Bug beim Apache 2.4 führt sonst zu Komplikationen (Quelle: http://dnaber.de/blog/2015/ubuntu-12-04-lts-update-auf-apache-2-4-und-php-5-5/).
+**ACHTUNG!** Pfade, Sites und Log-Dateien können sich zwischen VM und Server etwas unterscheiden 
 
 ## Vorbereitung
 Die Inhalte von mods-enabled und sites-enabled sichern:
