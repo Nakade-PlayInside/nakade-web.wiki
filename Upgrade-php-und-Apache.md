@@ -61,9 +61,7 @@ und die Konfiguration aktivieren:
 ## Mods reaktivieren
 Über die abgesicherte ~/mods-enabled.txt überprüfen, welche Mods noch aktiviert werden müssen. Dazu sind zwei Terminals sinnvoll.
 
-    `sudo a2enmod rewrite`
-    `sudo a2enmod ssl`
-    `sudo a2enmod cgi`
+    sudo a2enmod rewrite ssl cgi reqtimeout
 
 ## Sites-available zurückschreiben
 Die gesicherten Konfigurationsdateien zurückkopieren. Dabei gleich die Erweiterung **.conf** anhängen:
