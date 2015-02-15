@@ -6,8 +6,8 @@ Aufgelistet werden alle zur Verfügung stehenden Befehle und ob Parameter mitüb
 
 Die Logik der Befehler findet man im **Command-Verzeichnis** des Moduls. 
 
-Eine Vielzahl der Konsolenbefehle lösen zeitabhängige Events aus, wie zB Erinnerungsmails verschicken.  
-Welche Befehle zur welcher Zeit ausgeführt werden, steht in der crontab:
+Eine Vielzahl der Konsolenbefehle lösen zeitabhängige Events aus, wie zB _Erinnerungsmails_ verschicken.  
+Welche Befehle zur welcher Zeit ausgeführt werden, steht in der _crontab_:
 
-   `sudo su www-data`
-   `crontab -e`
+    `sudo su www-data`
+    `crontab -e`
