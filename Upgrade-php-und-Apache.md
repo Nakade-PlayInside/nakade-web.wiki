@@ -21,6 +21,10 @@ Gucken, welche Pakete installiert sind:
 
 Diese dann entfernen. Wichtig ist das apache2.2-common erst am Schluss entfernt wird:
 
+      apt-get remove apache2
+      apt-get remove apache2*
+      apt-get purge apache2 apache2-utils apache2.2-bin apache2-common
+      apt-get autoremove
      `dpkg -P apache2`
      `dpkg -P apache2-bin`
      `dpkg -P apache2-data`
