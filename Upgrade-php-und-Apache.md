@@ -26,3 +26,27 @@ Diese dann entfernen. Wichtig ist das apache2.2-common erst am Schluss entfernt 
      `dpkg -P apache2-utils`
      `dpkg -P libapache2-mod-php5`
      `dpkg -P apache2.2-common`
+
+zuletzt ggf noch das Verzeichnis /etc/apache2 löschen
+
+     `sudo rm -r /etc/apache2`
+
+## Installation der neuen Pakete
+PPA registrieren und Apache2 installieren:
+
+    `add-apt-repository ppa:ondrej/php5`
+    `apt-get update`
+    `apt-get install apache2`
+
+In /etc/apache2/conf-available die Datei servername.conf anlegen...
+
+    `sudo nano /etc/apache2/conf-available/servername.conf`
+    
+und editieren:
+
+    `ServerName "localhost"`
+
+und die Konfiguration aktivieren:
+
+    `a2enconf servername`
+
