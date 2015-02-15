@@ -1,4 +1,4 @@
-Das Upgrade von php und Apache muss sorgfältig durchgeführt werden. Ein Bug beim Apache 2.4 führt sonst zu Komplikationen (Quelle: http://dnaber.de/blog/2015/ubuntu-12-04-lts-update-auf-apache-2-4-und-php-5-5/).
+Das Upgrade von php und Apache muss sorgfältig durchgeführt werden. Ein Bug beim Apache 2.4 führt sonst zu Komplikationen (Quelle: http://www.ivankrizsan.se/2014/07/17/upgrading-apache-http-server-2-2-to-2-4-on-ubuntu-12-04/ und besser http://dnaber.de/blog/2015/ubuntu-12-04-lts-update-auf-apache-2-4-und-php-5-5/).
 **ACHTUNG!** Pfade, Sites und Log-Dateien können sich zwischen VM und Server etwas unterscheiden 
 
 ## Vorbereitung
