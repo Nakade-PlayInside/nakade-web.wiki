@@ -25,6 +25,9 @@ Diese dann entfernen. Wichtig ist das apache2.2-common erst am Schluss entfernt 
       apt-get remove apache2*
       apt-get purge apache2 apache2-utils apache2.2-bin apache2-common
       apt-get autoremove
+
+und ggf zusätzlich:
+ 
      `dpkg -P apache2`
      `dpkg -P apache2-bin`
      `dpkg -P apache2-data`
@@ -42,8 +45,6 @@ PPA registrieren und Apache2 installieren:
     `add-apt-repository ppa:ondrej/php5`
     `apt-get update`
     `apt-get install apache2`
-
-WICHTIG! Bei der Installation ggf. *.ini überschreiben, aber auf jeden Fall das Log Verzeichnis beibehalten (falls nicht, müssen die indiv. log-Dateien neu angelegt werden) 
 
 In /etc/apache2/conf-available die Datei servername.conf anlegen...
 
