@@ -73,18 +73,18 @@ Die gesicherten Konfigurationsdateien zurückkopieren. Dabei gleich die Erweiter
 
 ## Sites aktivieren
 
-   `sudo a2ensite nakade.conf`
-   `sudo server apache2 reload`
+    `sudo a2ensite nakade.conf`
+    `sudo service apache2 reload`
 
 Die Log-Datei auf Fehler überprüfen:
 
-   `tail -n10 /var/log/apache2/nakade-error.log` 
+    `tail -n10 /var/log/apache2/nakade-error.log` 
 
 ## php 5.5 Installation
 Bei der Installation die aktuelle xdebug.ini übernehmen.
 
     `sudo apt-get install php5`
-    `sudo server apache2 restart`
+    `sudo service apache2 restart`
 
 ## Überprüfen
 Die neuen Versionen vom Apache und php überprüfen:
