@@ -100,5 +100,5 @@ php-cli der Consolen-Befehle testen:
 
     `php /var/www/nakade/public/index.php autoConfirm`
 
-Und zu guter Letzt die Seite aufrufen...
+Und zu guter Letzt die Seite aufrufen...und den SSL Test nicht vergessen
 
