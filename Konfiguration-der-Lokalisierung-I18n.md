@@ -18,3 +18,13 @@ Ist der Benutzer eingeloggt, wird aus dem Userprofil die Locale gezogen, falls d
 
 Anderenfalls wird die Locale über die Browsereinstellung bestimmt. Ist das nicht erfolgreich, wird _en_US_ als Default genommen. Dies überschreibt die locale in der glogal.php.
 
+## Setzen der Locale
+Die Locale wird im Translator gesetzt. Damit werden die Helper für View und ggf Form gesetzt.  
+ 
+     $viewRenderer = $events->getApplication()->getServiceManager()->get('ViewRenderer');
+     $plugIn = $viewRenderer->plugin('translate');
+     $plugIn->setTranslator($translator, __NAMESPACE__);
+
+Die TextDomain wird über den Namespace initialisiert, muss aber in jedem Modul::onBoostrap passend neu gesetzt werden. 
+
+     $plugIn->setTranslatorTextDomain(__NAMESPACE__);
