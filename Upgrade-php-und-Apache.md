@@ -95,3 +95,7 @@ php-cli der Consolen-Befehle testen:
 
 Und zu guter Letzt die Seite aufrufen...und den SSL Test nicht vergessen
 
+
+**ACHTUNG SSL FALLE**
+Beim Einrichten von SSL gibt es eine Warnung: _AH02559: The SSLCertificateChainFile directive (/etc/apache2/sites-enabled/nakade-test.conf:57) is deprecated, SSLCertificateFile should be used instead_
+Wenn man der Empfehlung folgt, führt das zu massiven Problemen. Mann kann entweder die Warnung ignorieren oder _SSLCertificateChainFile_ gegen _SSLCACertificateFile_austauschen. Dieser Workaround ist ganz nebenbei unter [https://www.digicert.com/ssl-certificate-installation-apache.htm](https://www.digicert.com/ssl-certificate-installation-apache.htm) dokumentiert.
