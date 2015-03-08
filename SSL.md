@@ -5,4 +5,4 @@ Zu beachten ist, dass man seinen privaten Schlüssel entschlüsselt, um nicht be
 Übrigens, die anzugebene Subdomain ist www.meineDomain.de
 
 Die Zertifikate müssen auf den/die Server gebracht werden. Dazu eignet sich scp. 
-Wie man die Zertifikate auf die jeweiligen Webserver einbindet ist auf der StartSSL Setie dokumentiert (s. Installation)
+Wie man die Zertifikate auf die jeweiligen Webserver einbindet ist auf der StartSSL Seite dokumentiert (s. Installation)
